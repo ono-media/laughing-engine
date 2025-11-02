@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(75, 0, 130, 0.3);
+        }
+
+        .logo {
+            height: 50px;
+        }
+        
+        .logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        /* Burger Menu */
+        .burger {
+            display: block;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .burger div {
+            width: 30px;
+            height: 3px;
+            background: #fff;
+            margin: 6px 0;
+            transition: all 0.3s;
+        }
+
+        .burger.active .line1 {
+            transform: rotate(-45deg) translate(-6px, 6px);
+            background: #4b0082;
+        }
+
+        .burger.active .line2 {
+            opacity: 0;
+        }
+
+        .burger.active .line3 {
+            transform: rotate(45deg) translate(-6px, -6px);
+            background: #4b0082;
+        }
+
+        .nav-links {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            height: 100vh;
+            width: 300px;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(10px);
+            border-left: 1px solid rgba(75, 0, 130, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+            transition: right 0.3s ease;
+            padding: 0;
+        }
+
+        .nav-links.active {
+            right: 0;
+        }
+
+        .nav-links li {
+            opacity: 0;
+            animation: fadeInRight 0.5s ease forwards;
+        }
+
+        .nav-links.active li:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .nav-links.active li:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .nav-links.active li:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .nav-links.active li:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 24px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #4b0082;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml,%3Csvg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3ClinearGradient id="grad" x1="0%25" y1="0%25" x2="100%25" y2="100%25"%3E%3Cstop offset="0%25" style="stop-color:%234b0082;stop-opacity:0.3" /%3E%3Cstop offset="100%25" style="stop-color:%23000000;stop-opacity:1" /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="1920" height="1080" fill="url(%23grad)"/%3E%3C/svg%3E');
+            background-size: cover;
+            background-position: center;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero.active {
+            display: flex;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            font-weight: 300;
+            color: #4b0082;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Page Headers - 1920x600px */
+        .page-header {
+            height: 600px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml,%3Csvg width="1920" height="600" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3ClinearGradient id="grad" x1="0%25" y1="0%25" x2="100%25" y2="100%25"%3E%3Cstop offset="0%25" style="stop-color:%234b0082;stop-opacity:0.3" /%3E%3Cstop offset="100%25" style="stop-color:%23000000;stop-opacity:1" /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="1920" height="600" fill="url(%23grad)"/%3E%3C/svg%3E');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 64px;
+            font-weight: 700;
+            color: #fff;
+            animation: fadeInUp 1s ease;
+            margin-top: 60px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            padding: 0 50px 100px;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            padding-top: 80px;
+        }
+
+        section.active.has-header {
+            padding-top: 0;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #4b0082;
+            margin: 20px auto;
+        }
+
+        /* Brands Section */
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand-card {
+            background: rgba(75, 0, 130, 0.1);
+            border: 2px solid rgba(75, 0, 130, 0.3);
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            border-color: #4b0082;
+            background: rgba(75, 0, 130, 0.2);
+            box-shadow: 0 10px 30px rgba(75, 0, 130, 0.3);
+        }
+
+        .brand-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #4b0082;
+        }
+
+        /* Gallery Grid - 3 columns, 3:4 aspect ratio */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            background: #ffffff;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-label {
+            transform: translateY(0);
+        }
+
+        /* Password Protection */
+        .password-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        .password-box {
+            background: rgba(75, 0, 130, 0.1);
+            border: 2px solid rgba(75, 0, 130, 0.3);
+            padding: 60px;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .password-box h2 {
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .password-box input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(75, 0, 130, 0.5);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .password-box input:focus {
+            outline: none;
+            border-color: #4b0082;
+        }
+
+        .password-box button {
+            width: 100%;
+            padding: 15px;
+            background: #4b0082;
+            border: none;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .password-box button:hover {
+            background: #6a0dad;
+        }
+
+        .error-message {
+            color: #ff4444;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .about-content h3 {
+            color: #4b0082;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(75, 0, 130, 0.1);
+            border-top: 1px solid rgba(75, 0, 130, 0.3);
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #4b0082;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+            display: inline-block;
+        }
+
+        footer a:hover {
+            color: #4b0082;
+        }
+
+        .social-links {
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #4b0082;
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #4b0082;
+            transform: translateY(-5px);
+        }
+
+        .social-links svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px;
+            }
+
+            .nav-links {
+                width: 250px;
+            }
+
+            .nav-links a {
+                font-size: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 456'%3E%3Cstyle%3E.circle%7Bfill:none;stroke:%234b0082;stroke-width:15%7D.text%7Bfill:%23ffffff;font-family:Arial,sans-serif;font-weight:bold;font-size:180px%7D%3C/style%3E%3Ccircle class='circle' cx='540' cy='228' r='200'/%3E%3Cpath class='circle' d='M340 228L440 128L540 228L640 128L740 228'/%3E%3Ctext class='text' x='160' y='310'%3Eono media%3C/text%3E%3C/svg%3E" alt="ono media">
+        </div>
+        <div class="burger" onclick="toggleMenu()">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+        <ul class="nav-links" id="nav-menu">
+            <li><a onclick="showSection('home'); toggleMenu();">Home</a></li>
+            <li><a onclick="showSection('about'); toggleMenu();">About</a></li>
+            <li><a onclick="showSection('gallery'); toggleMenu();">Gallery</a></li>
+            <li><a onclick="showSection('exclusive'); toggleMenu();">Members</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section (Home Page Only) -->
+    <div class="hero active" id="hero-section">
+        <div class="hero-content">
+            <h1>Creative Portfolio</h1>
+            <p>Photography and Media Services</p>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <h2 class="section-title">Former Clients</h2>
+        <div class="brands-grid">
+            <a href="0000" target="_blank" style="text-decoration: none; color: inherit;">
+                <div class="brand-card">
+                    <h3>NIKE</h3>
+                </div>
+            </a>
+            <a href="0000" target="_blank" style="text-decoration: none; color: inherit;">
+                <div class="brand-card">
+                    <h3>APPLE</h3>
+                </div>
+            </a>
+            <a href="0000" target="_blank" style="text-decoration: none; color: inherit;">
+                <div class="brand-card">
+                    <h3>GOOGLE</h3>
+                </div>
+            </a>
+            <a href="0000" target="_blank" style="text-decoration: none; color: inherit;">
+                <div class="brand-card">
+                    <h3>SPOTIFY</h3>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="has-header">
+        <div class="page-header">
+            <h1>About</h1>
+        </div>
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>Hello! I'm a creative professional with a passion for innovative design and development. With years of experience working with top-tier brands, I bring a unique blend of artistic vision and technical expertise to every project.</p>
+            
+            <h3>My Approach</h3>
+            <p>I believe in creating experiences that not only look stunning but also serve a purpose. Every project is an opportunity to push boundaries and explore new possibilities in design and technology.</p>
+            
+            <h3>Expertise</h3>
+            <p>Specializing in brand identity, digital design, and creative direction, I've had the privilege of collaborating with industry leaders to bring their visions to life. My work focuses on creating memorable, impactful experiences that resonate with audiences.</p>
+            
+            <h3>Let's Connect</h3>
+            <p>Interested in working together? I'm always open to discussing new projects and creative opportunities.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="has-header">
+        <div class="page-header">
+            <h1>Gallery</h1>
+        </div>
+        <h2 class="section-title">My Work</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 1</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 2</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 3</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 4</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 5</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 6</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 7</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 8</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 9</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 10</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 11</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 12</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 13</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 14</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-label">
+                    <h3>Project 15</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusive Section (Password Protected) -->
+    <section id="exclusive" class="has-header">
+        <div class="page-header">
+            <h1>Members</h1>
+        </div>
+        <h2 class="section-title">Members Area</h2>
+        <div id="password-gate" class="password-screen">
+            <div class="password-box">
+                <h2>Enter Password</h2>
+                <p>This content is password protected</p>
+                <input type="password" id="password-input" placeholder="Enter password">
+                <button onclick="checkPassword()">Access</button>
+                <p class="error-message" id="error-msg">Incorrect password</p>
+            </div>
+        </div>
+        <div id="exclusive-content" class="hidden">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 1</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 2</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 3</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 4</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 5</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 6</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 7</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 8</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 9</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 10</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 11</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 12</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 13</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 14</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-label">
+                        <h3>Exclusive Project 15</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Contact Me</h3>
+        <a href="mailto:onophotography@outlook.com">onophotography@outlook.com</a>
+        <div class="social-links">
+            <a href="https://www.instagram.com/ono.media/" target="_blank" aria-label="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Password for exclusive section (change this to your desired password)
+        const PASSWORD = 'portfolio2024';
+        let isUnlocked = false;
+
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            const burger = document.querySelector('.burger');
+            navMenu.classList.toggle('active');
+            burger.classList.toggle('active');
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show/hide hero section (only for home)
+            const heroSection = document.getElementById('hero-section');
+            if (sectionId === 'home') {
+                heroSection.classList.add('active');
+            } else {
+                heroSection.classList.remove('active');
+            }
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Reset exclusive section if locked
+            if (sectionId === 'exclusive' && !isUnlocked) {
+                document.getElementById('password-gate').classList.remove('hidden');
+                document.getElementById('exclusive-content').classList.add('hidden');
+            }
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('password-input');
+            const errorMsg = document.getElementById('error-msg');
+            
+            if (input.value === PASSWORD) {
+                isUnlocked = true;
+                document.getElementById('password-gate').classList.add('hidden');
+                document.getElementById('exclusive-content').classList.remove('hidden');
+                errorMsg.style.display = 'none';
+                input.value = '';
+            } else {
+                errorMsg.style.display = 'block';
+                input.value = '';
+            }
+        }
+
+        // Allow Enter key to submit password
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Smooth scroll effect
+        document.addEventListener('DOMContentLoaded', function() {
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
